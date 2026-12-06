@@ -378,3 +378,92 @@ TGTDIDXS100 = [
     779,
     788,
 ]
+
+# Phone-HRTF project: the frontal horizontal arc.
+# All SONICOM directions at 0 deg elevation from azimuth -90 deg (right ear) to +90 deg (left ear)
+# in 5 deg steps, ordered right -> front -> left. SONICOM stores azimuth counter-clockwise from the
+# front in [0, 360), so -90 deg is stored as 270 deg (index 401) and +90 deg as 90 deg (index 414).
+FRONTAL_ARC_AZIMUTHS = list(range(-90, 91, 5))
+FRONTAL_ARC_DIDXS = [
+    401,  # -90 (right ear)
+    379,
+    357,
+    335,  # -75
+    313,
+    291,
+    269,  # -60
+    247,
+    225,
+    203,  # -45
+    181,
+    159,
+    137,  # -30
+    115,
+    93,
+    71,  # -15
+    49,
+    27,
+    4,  # 0 (front)
+    788,
+    766,
+    744,  # 15
+    722,
+    700,
+    678,  # 30
+    656,
+    634,
+    612,  # 45
+    590,
+    568,
+    546,  # 60
+    524,
+    502,
+    480,  # 75
+    458,
+    436,
+    414,  # 90 (left ear)
+]
+
+# Sparsity level 13: the 13 measured directions on the frontal arc, every 15 deg from -90 to +90.
+# The remaining 24 arc directions are predicted and scored.
+TGTDIDXS013 = [401, 335, 269, 203, 137, 71, 4, 744, 678, 612, 546, 480, 414]
+
+
+def get_direction_sets(upsample):
+    """Directions used for a sparsity level.
+
+    Args:
+        upsample (int): Sparsity level, i.e. the number of measured directions (3, 5, 13, 19 or 100)
+
+    Returns:
+        seen_didxs (list): Measured directions of a target subject (used for retrieval and adaptation)
+        unseen_didxs (list): Directions to predict and score (domain minus seen, in domain order)
+        domain_didxs (list): All directions the model is trained and evaluated on.
+            The full SONICOM sphere (793 directions) for 3, 5, 19 and 100; the frontal arc for 13.
+    """
+    full_sphere = {3: TGTDIDXS003, 5: TGTDIDXS005, 19: TGTDIDXS019, 100: TGTDIDXS100}
+
+    if upsample == 13:
+        seen_didxs, domain_didxs = TGTDIDXS013, FRONTAL_ARC_DIDXS
+    elif upsample in full_sphere:
+        seen_didxs, domain_didxs = full_sphere[upsample], list(range(793))
+    else:
+        raise ValueError(f"upsample should be in (3, 5, 13, 19, 100) but is {upsample}.")
+
+    seen_set = set(seen_didxs)
+    unseen_didxs = [didx for didx in domain_didxs if didx not in seen_set]
+    return list(seen_didxs), unseen_didxs, list(domain_didxs)
+
+
+def check_frontal_arc(locs_deg):
+    """Check that FRONTAL_ARC_DIDXS points at the expected directions for every subject.
+
+    Args:
+        locs_deg (np.array): Source positions (azimuth, elevation, distance) in degrees, [nsubjects, 793, 3]
+    """
+    arc = locs_deg[:, FRONTAL_ARC_DIDXS, :]
+    azimuth = (arc[..., 0] + 180.0) % 360.0 - 180.0
+    assert np.allclose(arc[..., 1], 0.0, atol=0.5), "Frontal-arc directions should be at 0 deg elevation"
+    assert np.allclose(azimuth, np.array(FRONTAL_ARC_AZIMUTHS)[None, :], atol=0.5), (
+        "Frontal-arc directions do not match the SONICOM grid"
+    )

@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from tqdm import tqdm
 
-from ranf.utils.config import LSDFREQIDX, TGTDIDXS003, TGTDIDXS005, TGTDIDXS019, TGTDIDXS100
+from ranf.utils.config import LSDFREQIDX, check_frontal_arc, get_direction_sets
 
 
 def main():
@@ -23,19 +23,7 @@ def main():
 
     Path(args.ouput_path).mkdir(parents=True, exist_ok=True)
 
-    if args.upsample == 3:
-        seen_didxs = TGTDIDXS003
-
-    elif args.upsample == 5:
-        seen_didxs = TGTDIDXS005
-
-    elif args.upsample == 19:
-        seen_didxs = TGTDIDXS019
-
-    elif args.upsample == 100:
-        seen_didxs = TGTDIDXS100
-    else:
-        raise ValueError(f"given upsample is invalid. It should be in (3, 5, 19, 100) but {args.upsample}.")
+    seen_didxs, _, _ = get_direction_sets(args.upsample)
 
     # Load specs and ITDs
     if args.calibrate_itdoffset:
@@ -44,6 +32,9 @@ def main():
         npz_path = Path(args.input_path).joinpath("features_and_locs_wo_azimuth_calibration.npz")
 
     npz = np.load(npz_path)
+    if args.upsample == 13 and not args.calibrate_itdoffset:
+        check_frontal_arc(npz["locs"])
+
     specs = npz["specs"][:, seen_didxs, :, :]
     itds = npz["itds"][:, seen_didxs]
     nsubjects = itds.shape[0]

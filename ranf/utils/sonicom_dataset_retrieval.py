@@ -9,7 +9,7 @@ import numpy as np
 import sofar as sf
 import torch
 
-from ranf.utils.config import TGTDIDXS003, TGTDIDXS005, TGTDIDXS019, TGTDIDXS100
+from ranf.utils.config import get_direction_sets
 
 
 class SONICOMMulti(torch.utils.data.Dataset):
@@ -17,25 +17,8 @@ class SONICOMMulti(torch.utils.data.Dataset):
         self.nretrieval = config.nretrieval
         self.mode = mode
 
-        upsample = config.upsample
-        assert upsample in {3, 5, 19, 100}
-
-        if upsample == 3:
-            seen_didxs = TGTDIDXS003
-
-        elif upsample == 5:
-            seen_didxs = TGTDIDXS005
-
-        elif upsample == 19:
-            seen_didxs = TGTDIDXS019
-
-        elif upsample == 100:
-            seen_didxs = TGTDIDXS100
-        else:
-            raise ValueError(f"config.upsample should be in (3, 5, 19, 100) but is {config.upsample}.")
-
-        self.seen_didxs = seen_didxs
-        self.unseen_didxs = sorted(list(set(range(793)) - set(seen_didxs)))
+        # The domain is the full sphere (793 directions) for 3/5/19/100 and the frontal arc for 13
+        self.seen_didxs, self.unseen_didxs, self.domain_didxs = get_direction_sets(config.upsample)
 
         npz = np.load(config.features)
         self.specs = npz["specs"]
@@ -70,7 +53,7 @@ class SONICOMMulti(torch.utils.data.Dataset):
         self.sidxs, self.didxs = [], []
         if stage == "pretrain" and mode == "train":
             for sidx in config.train_subjects:
-                for didx in range(793):
+                for didx in self.domain_didxs:
                     self.sidxs.append(sidx)
                     self.didxs.append(didx)
 

@@ -13,7 +13,7 @@ from omegaconf import OmegaConf
 from spatialaudiometrics import lap_challenge as lap
 from spatialaudiometrics import load_data as ld
 
-from ranf.utils.config import TGTDIDXS003, TGTDIDXS005, TGTDIDXS019, TGTDIDXS100
+from ranf.utils.config import get_direction_sets
 from ranf.utils.util import seed_everything
 
 
@@ -33,22 +33,7 @@ def main():
 
     seed_everything(config.seed)
 
-    if config.dataset.upsample == 3:
-        seen_didxs = TGTDIDXS003
-
-    elif config.dataset.upsample == 5:
-        seen_didxs = TGTDIDXS005
-
-    elif config.dataset.upsample == 19:
-        seen_didxs = TGTDIDXS019
-
-    elif config.dataset.upsample == 100:
-        seen_didxs = TGTDIDXS100
-
-    else:
-        raise ValueError(f"dataset.upsample should be in (3, 5, 19, 100) but is {config.dataset.upsample}.")
-
-    unseen_didxs = sorted(list(set(range(793)) - set(seen_didxs)))
+    seen_didxs, unseen_didxs, _ = get_direction_sets(config.dataset.upsample)
 
     eval_path = path.joinpath("log").joinpath("eval")
     eval_path.mkdir(parents=True, exist_ok=True)
