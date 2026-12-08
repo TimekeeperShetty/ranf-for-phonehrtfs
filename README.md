@@ -107,6 +107,12 @@ ranf-for-phonehrtfs/
 │       ├── neural_field_icassp.py       # Network definitions (RANF, NF-CbC, NF-LoRA)
 │       ├── sonicom_dataset_retrieval.py # PyTorch datasets with retrieval
 │       ├── loss_functions.py, reconstruction.py, util.py
+├── hpc/                            # My scripts for running everything on the NYU HPC (see hpc/README.md)
+│   ├── config.sh                   # All paths and settings
+│   ├── download_sonicom.sh         # Downloads the SONICOM SOFA files
+│   ├── make_sonicom_links.sh       # Links P0001–P0200 into the folder RANF reads
+│   ├── run_ranf.sh                 # One method × one sparsity level, any range of stages
+│   └── ranf_baseline_1gpu.sbatch   # SLURM job: RANF stages 1–5 + both baselines
 ├── results/ranf_splevel019/        # Baseline run: config, training/adaptation/eval logs, figure
 ├── tests/                          # Unit tests from MERL (pytest)
 └── README_RANF_original.md         # MERL's original README
@@ -126,6 +132,18 @@ ranf-for-phonehrtfs/
 ## 5. How to run
 
 Tested with Python 3.10 on Linux (NYU HPC, one GPU, CUDA 12.1 Singularity image).
+
+**On the NYU HPC (how the results here were produced):** use the scripts in [`hpc/`](hpc/). After setting the
+paths in `hpc/config.sh`, and the `#SBATCH` lines and `HPC_DIR` in `hpc/ranf_baseline_1gpu.sbatch`, a whole
+experiment is one job:
+
+```bash
+sbatch --export=ALL,SP_LEVEL=13 hpc/ranf_baseline_1gpu.sbatch   # frontal arc; SP_LEVEL=19 for the paper baseline
+```
+
+See [hpc/README.md](hpc/README.md) for the environment, data download and output locations.
+
+**Anywhere else, with MERL's generic scripts:**
 
 ```bash
 pip install -r requirements.txt
@@ -195,8 +213,8 @@ pipeline is trustworthy.
 
 **This was a solo project. All work was done by Abhijeet Shetty:**
 
-- Set up the environment on the NYU HPC (Singularity container, conda environment, SLURM batch scripts) and
-  downloaded SONICOM.
+- Set up the environment on the NYU HPC (Singularity container, conda environment) and wrote the download, run and
+  SLURM scripts in `hpc/`.
 - Reproduced the RANF level-19 baseline.
 - Designed and implemented sparsity level 13 (frontal arc) in MERL's code, including the refactor to
   `get_direction_sets()`.
