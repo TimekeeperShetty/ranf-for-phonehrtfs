@@ -1,0 +1,518 @@
+INFO:root:Number of trainable parameters: 1228939
+INFO:root:Start training...
+INFO:root:Epoch 0
+INFO:root:tr_loss: 44.76560227076212, dev_loss: 24.49668836593628
+INFO:root:dev lsd: 9.989828944206238
+INFO:root:dev ild diff: 11.321199655532837
+INFO:root:dev itd diff: 14.225993394851685
+INFO:root:Epoch 1
+INFO:root:tr_loss: 24.41856473684311, dev_loss: 23.07314896583557
+INFO:root:dev lsd: 8.9589022397995
+INFO:root:dev ild diff: 11.307552099227905
+INFO:root:dev itd diff: 13.873475432395935
+INFO:root:Epoch 2
+INFO:root:tr_loss: 24.297084152698517, dev_loss: 23.45937442779541
+INFO:root:dev lsd: 8.835404753684998
+INFO:root:dev ild diff: 11.163519263267517
+INFO:root:dev itd diff: 13.944190382957458
+INFO:root:Epoch 3
+INFO:root:tr_loss: 21.652456025282543, dev_loss: 19.418139219284058
+INFO:root:dev lsd: 5.341586172580719
+INFO:root:dev ild diff: 1.6160404831171036
+INFO:root:dev itd diff: 13.934301853179932
+INFO:root:Epoch 4
+INFO:root:tr_loss: 20.458421230316162, dev_loss: 19.472452998161316
+INFO:root:dev lsd: 5.227592468261719
+INFO:root:dev ild diff: 1.753708392381668
+INFO:root:dev itd diff: 13.93553626537323
+INFO:root:Epoch 5
+INFO:root:tr_loss: 20.317399899164837, dev_loss: 19.353333234786987
+INFO:root:dev lsd: 5.132383406162262
+INFO:root:dev ild diff: 1.690861076116562
+INFO:root:dev itd diff: 13.963075160980225
+INFO:root:Epoch 6
+INFO:root:tr_loss: 20.293152113755543, dev_loss: 19.19595754146576
+INFO:root:dev lsd: 5.236688494682312
+INFO:root:dev ild diff: 1.9226029515266418
+INFO:root:dev itd diff: 13.872042536735535
+INFO:root:Epoch 7
+INFO:root:tr_loss: 20.02713332573573, dev_loss: 19.047192215919495
+INFO:root:dev lsd: 5.14823579788208
+INFO:root:dev ild diff: 1.327934369444847
+INFO:root:dev itd diff: 13.924649357795715
+INFO:root:Epoch 8
+INFO:root:tr_loss: 20.215451101462047, dev_loss: 19.24578368663788
+INFO:root:dev lsd: 5.088985323905945
+INFO:root:dev ild diff: 1.6005599945783615
+INFO:root:dev itd diff: 13.94984519481659
+INFO:root:Epoch 9
+INFO:root:tr_loss: 20.171723345915478, dev_loss: 19.17731738090515
+INFO:root:dev lsd: 5.026872932910919
+INFO:root:dev ild diff: 1.8681064695119858
+INFO:root:dev itd diff: 13.967258334159851
+INFO:root:Epoch 10
+INFO:root:tr_loss: 20.11594581604004, dev_loss: 19.054850339889526
+INFO:root:dev lsd: 4.972303032875061
+INFO:root:dev ild diff: 1.5520345270633698
+INFO:root:dev itd diff: 13.862646341323853
+INFO:root:Epoch 11
+INFO:root:tr_loss: 20.099309941132862, dev_loss: 19.210651993751526
+INFO:root:dev lsd: 5.034562170505524
+INFO:root:dev ild diff: 1.9309001192450523
+INFO:root:dev itd diff: 13.978525638580322
+INFO:root:Epoch 12
+INFO:root:tr_loss: 20.087806443373363, dev_loss: 19.141063570976257
+INFO:root:dev lsd: 4.971525728702545
+INFO:root:dev ild diff: 1.5915464013814926
+INFO:root:dev itd diff: 14.001072406768799
+INFO:root:Epoch 13
+INFO:root:tr_loss: 20.054637451966602, dev_loss: 19.24572193622589
+INFO:root:dev lsd: 4.904169917106628
+INFO:root:dev ild diff: 1.2630443423986435
+INFO:root:dev itd diff: 14.07131028175354
+INFO:root:Epoch 14
+INFO:root:tr_loss: 20.025709013144176, dev_loss: 18.987868070602417
+INFO:root:dev lsd: 4.882736086845398
+INFO:root:dev ild diff: 1.4477707594633102
+INFO:root:dev itd diff: 13.99180006980896
+INFO:root:Epoch 15
+INFO:root:tr_loss: 20.01448877652486, dev_loss: 18.980724811553955
+INFO:root:dev lsd: 4.904347121715546
+INFO:root:dev ild diff: 1.5425052493810654
+INFO:root:dev itd diff: 13.990655899047852
+INFO:root:Epoch 16
+INFO:root:tr_loss: 19.897370020548504, dev_loss: 18.840446710586548
+INFO:root:dev lsd: 4.849000036716461
+INFO:root:dev ild diff: 1.3925992846488953
+INFO:root:dev itd diff: 13.95322334766388
+INFO:root:Epoch 17
+INFO:root:tr_loss: 19.862554728984833, dev_loss: 19.251288890838623
+INFO:root:dev lsd: 5.389579355716705
+INFO:root:dev ild diff: 1.5123305320739746
+INFO:root:dev itd diff: 13.880703449249268
+INFO:root:Epoch 18
+INFO:root:tr_loss: 19.99247169494629, dev_loss: 18.87692940235138
+INFO:root:dev lsd: 4.742088973522186
+INFO:root:dev ild diff: 1.3594434782862663
+INFO:root:dev itd diff: 13.954183101654053
+INFO:root:Epoch 19
+INFO:root:tr_loss: 19.662310898303986, dev_loss: 18.834931015968323
+INFO:root:dev lsd: 4.60038685798645
+INFO:root:dev ild diff: 1.1618145480751991
+INFO:root:dev itd diff: 14.003666162490845
+INFO:root:Epoch 20
+INFO:root:tr_loss: 19.4773112932841, dev_loss: 18.81121325492859
+INFO:root:dev lsd: 4.9630661606788635
+INFO:root:dev ild diff: 1.1652636751532555
+INFO:root:dev itd diff: 13.792847633361816
+INFO:root:Epoch 21
+INFO:root:tr_loss: 19.30544392267863, dev_loss: 18.743760466575623
+INFO:root:dev lsd: 4.9005444049835205
+INFO:root:dev ild diff: 1.2746362090110779
+INFO:root:dev itd diff: 13.82077157497406
+INFO:root:Epoch 22
+INFO:root:tr_loss: 19.43548709154129, dev_loss: 18.98716676235199
+INFO:root:dev lsd: 5.200151860713959
+INFO:root:dev ild diff: 1.1783634349703789
+INFO:root:dev itd diff: 13.849353909492493
+INFO:root:Epoch 23
+INFO:root:tr_loss: 19.22930707534154, dev_loss: 18.460509777069092
+INFO:root:dev lsd: 4.8015623688697815
+INFO:root:dev ild diff: 1.0189809128642082
+INFO:root:dev itd diff: 13.465643763542175
+INFO:root:Epoch 24
+INFO:root:tr_loss: 19.14760814110438, dev_loss: 18.317037105560303
+INFO:root:dev lsd: 4.439277946949005
+INFO:root:dev ild diff: 1.2022137641906738
+INFO:root:dev itd diff: 13.759985208511353
+INFO:root:Epoch 25
+INFO:root:tr_loss: 19.036754926045734, dev_loss: 18.654526352882385
+INFO:root:dev lsd: 4.851889431476593
+INFO:root:dev ild diff: 2.1410353779792786
+INFO:root:dev itd diff: 13.57042133808136
+INFO:root:Epoch 26
+INFO:root:tr_loss: 19.08364361524582, dev_loss: 17.32375478744507
+INFO:root:dev lsd: 4.325254648923874
+INFO:root:dev ild diff: 1.1523908525705338
+INFO:root:dev itd diff: 12.894100546836853
+INFO:root:Epoch 27
+INFO:root:tr_loss: 18.630484362443287, dev_loss: 17.22238790988922
+INFO:root:dev lsd: 4.312385708093643
+INFO:root:dev ild diff: 1.234651766717434
+INFO:root:dev itd diff: 12.80309534072876
+INFO:root:Epoch 28
+INFO:root:tr_loss: 18.77403685450554, dev_loss: 17.354302287101746
+INFO:root:dev lsd: 4.283927619457245
+INFO:root:dev ild diff: 1.2730892151594162
+INFO:root:dev itd diff: 12.693445920944214
+INFO:root:Epoch 29
+INFO:root:tr_loss: 18.69410514831543, dev_loss: 17.399285554885864
+INFO:root:dev lsd: 4.242433041334152
+INFO:root:dev ild diff: 1.2091044187545776
+INFO:root:dev itd diff: 12.96789002418518
+INFO:root:Epoch 30
+INFO:root:tr_loss: 18.644998212655384, dev_loss: 16.95982813835144
+INFO:root:dev lsd: 4.330413490533829
+INFO:root:dev ild diff: 1.2444936335086823
+INFO:root:dev itd diff: 12.471441268920898
+INFO:root:Epoch 31
+INFO:root:tr_loss: 18.674848715464275, dev_loss: 16.965760350227356
+INFO:root:dev lsd: 4.208985924720764
+INFO:root:dev ild diff: 1.0232116356492043
+INFO:root:dev itd diff: 12.537797451019287
+INFO:root:Epoch 32
+INFO:root:tr_loss: 18.491635104020435, dev_loss: 16.709035873413086
+INFO:root:dev lsd: 4.232467383146286
+INFO:root:dev ild diff: 1.2173397243022919
+INFO:root:dev itd diff: 12.354417204856873
+INFO:root:Epoch 33
+INFO:root:tr_loss: 18.435256431500118, dev_loss: 16.690548419952393
+INFO:root:dev lsd: 4.178491711616516
+INFO:root:dev ild diff: 1.397967129945755
+INFO:root:dev itd diff: 12.365090012550354
+INFO:root:Epoch 34
+INFO:root:tr_loss: 18.552169899145763, dev_loss: 17.118415355682373
+INFO:root:dev lsd: 4.751952886581421
+INFO:root:dev ild diff: 1.9573691114783287
+INFO:root:dev itd diff: 11.989976048469543
+INFO:root:Epoch 35
+INFO:root:tr_loss: 19.242099622885387, dev_loss: 18.36316418647766
+INFO:root:dev lsd: 4.642793893814087
+INFO:root:dev ild diff: 1.3621486127376556
+INFO:root:dev itd diff: 13.22475552558899
+INFO:root:Epoch 36
+INFO:root:tr_loss: 18.861482938130695, dev_loss: 16.586266040802002
+INFO:root:dev lsd: 4.123776823282242
+INFO:root:dev ild diff: 1.093448981642723
+INFO:root:dev itd diff: 12.44625473022461
+INFO:root:Epoch 37
+INFO:root:tr_loss: 18.430946151415508, dev_loss: 16.00131893157959
+INFO:root:dev lsd: 4.265920698642731
+INFO:root:dev ild diff: 1.4495851397514343
+INFO:root:dev itd diff: 11.755664944648743
+INFO:root:Epoch 38
+INFO:root:tr_loss: 18.398488183816273, dev_loss: 17.52055335044861
+INFO:root:dev lsd: 4.20801967382431
+INFO:root:dev ild diff: 1.0646581649780273
+INFO:root:dev itd diff: 13.314740896224976
+INFO:root:Epoch 39
+INFO:root:tr_loss: 18.346171855926514, dev_loss: 16.359898805618286
+INFO:root:dev lsd: 4.345603138208389
+INFO:root:dev ild diff: 1.1321346163749695
+INFO:root:dev itd diff: 11.892945170402527
+INFO:root:Epoch 40
+INFO:root:tr_loss: 18.05648062626521, dev_loss: 16.641104221343994
+INFO:root:dev lsd: 4.120655119419098
+INFO:root:dev ild diff: 1.0109912157058716
+INFO:root:dev itd diff: 12.267451286315918
+INFO:root:Epoch 41
+INFO:root:tr_loss: 17.96875210603078, dev_loss: 16.727888584136963
+INFO:root:dev lsd: 4.305480033159256
+INFO:root:dev ild diff: 1.1893544346094131
+INFO:root:dev itd diff: 12.085744619369507
+INFO:root:Epoch 42
+INFO:root:tr_loss: 17.94405581553777, dev_loss: 17.010003805160522
+INFO:root:dev lsd: 4.210344433784485
+INFO:root:dev ild diff: 1.399474173784256
+INFO:root:dev itd diff: 12.281984686851501
+INFO:root:Epoch 43
+INFO:root:tr_loss: 17.864570399125416, dev_loss: 16.241169810295105
+INFO:root:dev lsd: 4.202578604221344
+INFO:root:dev ild diff: 1.1959201619029045
+INFO:root:dev itd diff: 11.88369107246399
+INFO:root:Epoch 44
+INFO:root:tr_loss: 18.118189831574757, dev_loss: 17.672093629837036
+INFO:root:dev lsd: 4.3078044056892395
+INFO:root:dev ild diff: 1.3373850882053375
+INFO:root:dev itd diff: 13.402073502540588
+INFO:root:Epoch 45
+INFO:root:tr_loss: 18.173537224531174, dev_loss: 16.81468951702118
+INFO:root:dev lsd: 4.263336390256882
+INFO:root:dev ild diff: 1.5059113055467606
+INFO:root:dev itd diff: 12.489652156829834
+INFO:root:Epoch 46
+INFO:root:tr_loss: 18.029830992221832, dev_loss: 16.208758115768433
+INFO:root:dev lsd: 4.20144459605217
+INFO:root:dev ild diff: 1.3883469700813293
+INFO:root:dev itd diff: 11.833432912826538
+INFO:root:Epoch 47
+INFO:root:tr_loss: 17.820724209149677, dev_loss: 16.514358282089233
+INFO:root:dev lsd: 4.057192027568817
+INFO:root:dev ild diff: 1.1382399648427963
+INFO:root:dev itd diff: 12.436479330062866
+INFO:root:Epoch 48
+INFO:root:tr_loss: 17.781499693791073, dev_loss: 15.581332564353943
+INFO:root:dev lsd: 4.0056338012218475
+INFO:root:dev ild diff: 1.0963060185313225
+INFO:root:dev itd diff: 11.528674364089966
+INFO:root:Epoch 49
+INFO:root:tr_loss: 17.44942905505498, dev_loss: 15.794678807258606
+INFO:root:dev lsd: 3.9926076531410217
+INFO:root:dev ild diff: 1.0755147635936737
+INFO:root:dev itd diff: 11.720991373062134
+INFO:root:Epoch 50
+INFO:root:tr_loss: 17.393885523080826, dev_loss: 16.00292193889618
+INFO:root:dev lsd: 3.986606627702713
+INFO:root:dev ild diff: 0.9116399064660072
+INFO:root:dev itd diff: 11.819633841514587
+INFO:root:Epoch 51
+INFO:root:tr_loss: 17.248591264088947, dev_loss: 15.717093110084534
+INFO:root:dev lsd: 3.9367396533489227
+INFO:root:dev ild diff: 1.0092806294560432
+INFO:root:dev itd diff: 11.739653706550598
+INFO:root:Epoch 52
+INFO:root:tr_loss: 17.261510620514553, dev_loss: 16.465848445892334
+INFO:root:dev lsd: 4.052425533533096
+INFO:root:dev ild diff: 1.4520036429166794
+INFO:root:dev itd diff: 12.402640342712402
+INFO:root:Epoch 53
+INFO:root:tr_loss: 17.480173488457996, dev_loss: 15.745582699775696
+INFO:root:dev lsd: 3.89567294716835
+INFO:root:dev ild diff: 1.0586547553539276
+INFO:root:dev itd diff: 11.718427181243896
+INFO:root:Epoch 54
+INFO:root:tr_loss: 17.053426643212635, dev_loss: 15.246432542800903
+INFO:root:dev lsd: 3.8943085372447968
+INFO:root:dev ild diff: 0.9927382916212082
+INFO:root:dev itd diff: 11.27766764163971
+INFO:root:Epoch 55
+INFO:root:tr_loss: 17.06180786093076, dev_loss: 15.902873873710632
+INFO:root:dev lsd: 3.9787643253803253
+INFO:root:dev ild diff: 1.1198539212346077
+INFO:root:dev itd diff: 11.80320954322815
+INFO:root:Epoch 56
+INFO:root:tr_loss: 16.986888766288757, dev_loss: 15.917860269546509
+INFO:root:dev lsd: 4.022868901491165
+INFO:root:dev ild diff: 1.3215824663639069
+INFO:root:dev itd diff: 11.65473210811615
+INFO:root:Epoch 57
+INFO:root:tr_loss: 16.87177300453186, dev_loss: 15.286851167678833
+INFO:root:dev lsd: 3.92944198846817
+INFO:root:dev ild diff: 1.0531882420182228
+INFO:root:dev itd diff: 11.329304695129395
+INFO:root:Epoch 58
+INFO:root:tr_loss: 16.86358243227005, dev_loss: 15.900540232658386
+INFO:root:dev lsd: 3.8722690045833588
+INFO:root:dev ild diff: 0.9407789930701256
+INFO:root:dev itd diff: 11.650776624679565
+INFO:root:Epoch 59
+INFO:root:tr_loss: 16.806560933589935, dev_loss: 16.080256700515747
+INFO:root:dev lsd: 4.106934815645218
+INFO:root:dev ild diff: 0.8329773545265198
+INFO:root:dev itd diff: 11.230442523956299
+INFO:root:Epoch 60
+INFO:root:tr_loss: 16.70058074593544, dev_loss: 15.400485873222351
+INFO:root:dev lsd: 3.8578766882419586
+INFO:root:dev ild diff: 0.9803608879446983
+INFO:root:dev itd diff: 11.530131697654724
+INFO:root:Epoch 61
+INFO:root:tr_loss: 16.512976100047428, dev_loss: 15.912755608558655
+INFO:root:dev lsd: 3.9113502502441406
+INFO:root:dev ild diff: 0.9770409986376762
+INFO:root:dev itd diff: 11.944875121116638
+INFO:root:Epoch 62
+INFO:root:tr_loss: 16.493494699398678, dev_loss: 15.463134288787842
+INFO:root:dev lsd: 3.8372557163238525
+INFO:root:dev ild diff: 1.0180799439549446
+INFO:root:dev itd diff: 11.607608795166016
+INFO:root:Epoch 63
+INFO:root:tr_loss: 16.38306086262067, dev_loss: 15.447207808494568
+INFO:root:dev lsd: 3.8228659629821777
+INFO:root:dev ild diff: 0.8433521389961243
+INFO:root:dev itd diff: 11.553931593894958
+INFO:root:Epoch 64
+INFO:root:tr_loss: 16.603676289319992, dev_loss: 15.656254410743713
+INFO:root:dev lsd: 3.7480578422546387
+INFO:root:dev ild diff: 1.1438415199518204
+INFO:root:dev itd diff: 11.558631181716919
+INFO:root:Epoch 65
+INFO:root:tr_loss: 16.292940378189087, dev_loss: 15.272046446800232
+INFO:root:dev lsd: 3.738622307777405
+INFO:root:dev ild diff: 0.8210016041994095
+INFO:root:dev itd diff: 11.352101564407349
+INFO:root:Epoch 66
+INFO:root:tr_loss: 16.197682470083237, dev_loss: 15.028929471969604
+INFO:root:dev lsd: 3.8031753301620483
+INFO:root:dev ild diff: 1.1163381934165955
+INFO:root:dev itd diff: 11.188045024871826
+INFO:root:Epoch 67
+INFO:root:tr_loss: 16.04223970572154, dev_loss: 15.846232891082764
+INFO:root:dev lsd: 3.891916185617447
+INFO:root:dev ild diff: 1.0051090493798256
+INFO:root:dev itd diff: 11.792055010795593
+INFO:root:Epoch 68
+INFO:root:tr_loss: 16.01473902662595, dev_loss: 15.54219675064087
+INFO:root:dev lsd: 3.723574697971344
+INFO:root:dev ild diff: 1.0098479613661766
+INFO:root:dev itd diff: 11.744677186012268
+INFO:root:Epoch 69
+INFO:root:tr_loss: 15.938379148642221, dev_loss: 15.236704111099243
+INFO:root:dev lsd: 3.708220601081848
+INFO:root:dev ild diff: 0.8504449129104614
+INFO:root:dev itd diff: 11.487804174423218
+INFO:root:Epoch 70
+INFO:root:tr_loss: 15.893051385879517, dev_loss: 15.055977702140808
+INFO:root:dev lsd: 3.8256061673164368
+INFO:root:dev ild diff: 1.055397406220436
+INFO:root:dev itd diff: 11.09872043132782
+INFO:root:Epoch 71
+INFO:root:tr_loss: 15.817661503950754, dev_loss: 15.30015754699707
+INFO:root:dev lsd: 3.73490834236145
+INFO:root:dev ild diff: 0.8820586577057838
+INFO:root:dev itd diff: 11.4025160074234
+INFO:root:Epoch 72
+INFO:root:tr_loss: 15.808170557022095, dev_loss: 15.231483459472656
+INFO:root:dev lsd: 3.694929927587509
+INFO:root:dev ild diff: 0.797183096408844
+INFO:root:dev itd diff: 11.492144227027893
+INFO:root:Epoch 73
+INFO:root:tr_loss: 15.747533231973648, dev_loss: 14.81002140045166
+INFO:root:dev lsd: 3.692631274461746
+INFO:root:dev ild diff: 0.877224363386631
+INFO:root:dev itd diff: 11.046495795249939
+INFO:root:Epoch 74
+INFO:root:tr_loss: 15.749973793824514, dev_loss: 14.995853304862976
+INFO:root:dev lsd: 3.685697466135025
+INFO:root:dev ild diff: 0.9927693083882332
+INFO:root:dev itd diff: 11.261498808860779
+INFO:root:Epoch 75
+INFO:root:tr_loss: 15.722458769877752, dev_loss: 15.088780999183655
+INFO:root:dev lsd: 3.628581702709198
+INFO:root:dev ild diff: 0.849735401570797
+INFO:root:dev itd diff: 11.370490550994873
+INFO:root:Epoch 76
+INFO:root:tr_loss: 15.556797494490942, dev_loss: 14.717589735984802
+INFO:root:dev lsd: 3.6586095094680786
+INFO:root:dev ild diff: 0.984271265566349
+INFO:root:dev itd diff: 10.968046069145203
+INFO:root:Epoch 77
+INFO:root:tr_loss: 15.381303012371063, dev_loss: 14.888470649719238
+INFO:root:dev lsd: 3.6199899911880493
+INFO:root:dev ild diff: 0.9291996881365776
+INFO:root:dev itd diff: 11.214639067649841
+INFO:root:Epoch 78
+INFO:root:tr_loss: 15.390713930130005, dev_loss: 14.596386790275574
+INFO:root:dev lsd: 3.6657998859882355
+INFO:root:dev ild diff: 0.8661533743143082
+INFO:root:dev itd diff: 10.762849569320679
+INFO:root:Epoch 79
+INFO:root:tr_loss: 15.349449634552002, dev_loss: 14.785105109214783
+INFO:root:dev lsd: 3.716725319623947
+INFO:root:dev ild diff: 0.71218191832304
+INFO:root:dev itd diff: 10.845933973789215
+INFO:root:Epoch 80
+INFO:root:tr_loss: 15.213381518920263, dev_loss: 14.682329654693604
+INFO:root:dev lsd: 3.564172327518463
+INFO:root:dev ild diff: 0.7728974297642708
+INFO:root:dev itd diff: 10.930343389511108
+INFO:root:Epoch 81
+INFO:root:tr_loss: 15.245648016532263, dev_loss: 14.869604229927063
+INFO:root:dev lsd: 3.7071436643600464
+INFO:root:dev ild diff: 0.910949744284153
+INFO:root:dev itd diff: 10.868683695793152
+INFO:root:Epoch 82
+INFO:root:tr_loss: 15.196682433287302, dev_loss: 14.48367691040039
+INFO:root:dev lsd: 3.6354452669620514
+INFO:root:dev ild diff: 0.75032177567482
+INFO:root:dev itd diff: 10.766912341117859
+INFO:root:Epoch 83
+INFO:root:tr_loss: 15.271786133448282, dev_loss: 14.607324600219727
+INFO:root:dev lsd: 3.5878031253814697
+INFO:root:dev ild diff: 0.8817259073257446
+INFO:root:dev itd diff: 10.870409846305847
+INFO:root:Epoch 84
+INFO:root:tr_loss: 15.18068633476893, dev_loss: 16.29276704788208
+INFO:root:dev lsd: 3.5923876464366913
+INFO:root:dev ild diff: 0.8690836429595947
+INFO:root:dev itd diff: 12.157765507698059
+INFO:root:Epoch 85
+INFO:root:tr_loss: 15.198248445987701, dev_loss: 15.391538619995117
+INFO:root:dev lsd: 3.7410781383514404
+INFO:root:dev ild diff: 0.8594059720635414
+INFO:root:dev itd diff: 11.181752920150757
+INFO:root:Epoch 86
+INFO:root:tr_loss: 15.20115860303243, dev_loss: 15.027584910392761
+INFO:root:dev lsd: 3.6203909516334534
+INFO:root:dev ild diff: 0.8093961477279663
+INFO:root:dev itd diff: 11.287087678909302
+INFO:root:Epoch 87
+INFO:root:tr_loss: 15.009328842163086, dev_loss: 14.742366075515747
+INFO:root:dev lsd: 3.630880683660507
+INFO:root:dev ild diff: 0.8389078676700592
+INFO:root:dev itd diff: 11.063791751861572
+INFO:root:Epoch 88
+INFO:root:tr_loss: 14.954817672570547, dev_loss: 15.136133313179016
+INFO:root:dev lsd: 3.6445372104644775
+INFO:root:dev ild diff: 1.2457169592380524
+INFO:root:dev itd diff: 11.410737872123718
+INFO:root:Epoch 89
+INFO:root:tr_loss: 14.977815608183542, dev_loss: 14.517045259475708
+INFO:root:dev lsd: 3.57520654797554
+INFO:root:dev ild diff: 0.7795118391513824
+INFO:root:dev itd diff: 10.8587886095047
+INFO:root:Epoch 90
+INFO:root:tr_loss: 15.004764666159948, dev_loss: 14.631409645080566
+INFO:root:dev lsd: 3.564128190279007
+INFO:root:dev ild diff: 0.9474451169371605
+INFO:root:dev itd diff: 10.878899931907654
+INFO:root:Epoch 91
+INFO:root:tr_loss: 15.076877723137537, dev_loss: 15.490995049476624
+INFO:root:dev lsd: 3.5601082146167755
+INFO:root:dev ild diff: 0.8318290486931801
+INFO:root:dev itd diff: 11.553517282009125
+INFO:root:Epoch 92
+INFO:root:tr_loss: 14.875096460183462, dev_loss: 14.924299836158752
+INFO:root:dev lsd: 3.518868535757065
+INFO:root:dev ild diff: 0.8053640052676201
+INFO:root:dev itd diff: 11.135233700275421
+INFO:root:Epoch 93
+INFO:root:tr_loss: 14.842611839373907, dev_loss: 14.91490352153778
+INFO:root:dev lsd: 3.5596283674240112
+INFO:root:dev ild diff: 0.9688289016485214
+INFO:root:dev itd diff: 11.088483214378357
+INFO:root:Epoch 94
+INFO:root:tr_loss: 14.75054500500361, dev_loss: 14.829272270202637
+INFO:root:dev lsd: 3.537260353565216
+INFO:root:dev ild diff: 0.7561156749725342
+INFO:root:dev itd diff: 11.17598432302475
+INFO:root:Epoch 95
+INFO:root:tr_loss: 14.675308644771576, dev_loss: 14.67889928817749
+INFO:root:dev lsd: 3.483312040567398
+INFO:root:dev ild diff: 0.7122313231229782
+INFO:root:dev itd diff: 11.10722029209137
+INFO:root:Epoch 96
+INFO:root:tr_loss: 14.69546722372373, dev_loss: 14.949244260787964
+INFO:root:dev lsd: 3.4642125070095062
+INFO:root:dev ild diff: 0.7961604222655296
+INFO:root:dev itd diff: 11.16599303483963
+INFO:root:Epoch 97
+INFO:root:tr_loss: 14.71529201666514, dev_loss: 15.486128568649292
+INFO:root:dev lsd: 3.5195927023887634
+INFO:root:dev ild diff: 0.9018556103110313
+INFO:root:dev itd diff: 11.66468608379364
+INFO:root:Epoch 98
+INFO:root:tr_loss: 14.543684532245, dev_loss: 14.664374351501465
+INFO:root:dev lsd: 3.4874506890773773
+INFO:root:dev ild diff: 0.7313508838415146
+INFO:root:dev itd diff: 11.090531349182129
+INFO:root:Epoch 99
+INFO:root:tr_loss: 14.563718914985657, dev_loss: 15.21545922756195
+INFO:root:dev lsd: 3.53560671210289
+INFO:root:dev ild diff: 0.7971606031060219
+INFO:root:dev itd diff: 11.390450835227966
+INFO:root:Epoch 100
+INFO:root:tr_loss: 14.494115253289541, dev_loss: 15.026700496673584
+INFO:root:dev lsd: 3.4344487488269806
+INFO:root:dev ild diff: 0.7512619197368622
+INFO:root:dev itd diff: 11.164051175117493
+INFO:root:Epoch 101
+INFO:root:tr_loss: 14.43754201134046, dev_loss: 15.070987462997437
+INFO:root:dev lsd: 3.4734959602355957
+INFO:root:dev ild diff: 0.7699012830853462
+INFO:root:dev itd diff: 11.48696482181549
+INFO:root:Epoch 102
+INFO:root:tr_loss: 14.677539189656576, dev_loss: 15.255188703536987
+INFO:root:dev lsd: 3.461512565612793
+INFO:root:dev ild diff: 0.8773234635591507
+INFO:root:dev itd diff: 11.456639170646667
+INFO:root:Early stopping at epoch 102
