@@ -113,7 +113,11 @@ ranf-for-phonehrtfs/
 │   ├── make_sonicom_links.sh       # Links P0001–P0200 into the folder RANF reads
 │   ├── run_ranf.sh                 # One method × one sparsity level, any range of stages
 │   └── ranf_baseline_1gpu.sbatch   # SLURM job: RANF stages 1–5 + both baselines
-├── results/ranf_splevel019/        # Baseline run: config, training/adaptation/eval logs, figure
+├── results/                        # Configs and logs of every run reported below (checkpoints not included)
+│   ├── ranf_splevel019/            # Paper baseline: training/adaptation/eval logs, figure
+│   ├── ranf_splevel013/            # Frontal arc, RANF: training/adaptation/eval logs, figure
+│   ├── nearest_neighbor_splevel013/  # Frontal arc, nearest-neighbour baseline: per-subject eval log
+│   └── hrtf_selection_splevel013/    # Frontal arc, HRTF-selection baseline: per-subject eval log
 ├── tests/                          # Unit tests from MERL (pytest)
 └── README_RANF_original.md         # MERL's original README
 ```
@@ -179,7 +183,10 @@ pipeline is trustworthy.
 
 ### 6.2 Level 13: frontal arc (13 measured, 24 predicted)
 
-20 test subjects, errors over the 24 unmeasured arc directions.
+20 test subjects, errors over the 24 unmeasured arc directions. Per-subject metrics are in `log/eval/eval.log` in
+[`results/ranf_splevel013/`](results/ranf_splevel013/),
+[`results/nearest_neighbor_splevel013/`](results/nearest_neighbor_splevel013/) and
+[`results/hrtf_selection_splevel013/`](results/hrtf_selection_splevel013/).
 
 | Method | ITD error (µs) | ILD error (dB) | LSD (dB) |
 |---|---|---|---|
