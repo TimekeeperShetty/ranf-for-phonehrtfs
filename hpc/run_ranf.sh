@@ -100,8 +100,10 @@ import sys
 from omegaconf import OmegaConf
 path, n = sys.argv[1], max(1, int(sys.argv[2]))
 config = OmegaConf.load(path)
-config.learning.num_workers = n
-config.adaptation.num_workers = n
+# The learning-free baselines' configs have no data loaders, so only touch the sections that exist
+for section in ("learning", "adaptation"):
+    if section in config:
+        config[section].num_workers = n
 OmegaConf.save(config, path)
 EOF
     echo "   wrote $exp_path/config.yaml (data-loader workers: $workers)"
