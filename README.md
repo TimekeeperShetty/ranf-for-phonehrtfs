@@ -9,6 +9,28 @@ This repository is built on the official RANF code from MERL (Masuyama et al., I
 MERL's original README, with full instructions for their code, is kept in
 [README_RANF_original.md](README_RANF_original.md).
 
+> **Branch `kemar-horizontal-circle` (3D Audio final project).** This branch adds what is needed to compare RANF
+> with a VBAP interpolation on KEMAR
+> ([comparison repo](https://github.com/denvashch/3-HRTF-Interpolation-Methods-Comparative-Evaluation)):
+>
+> - **Sparsity level 24, the full horizontal circle** (`ranf/utils/config.py`): the 72 SONICOM directions at 0°
+>   elevation, azimuth 0°–355° every 5° (counter-clockwise, 90° = left ear). The 24 directions every 15° are
+>   measured; the other 48 are predicted and scored. This is the same split as the VBAP comparison.
+> - **Extra test listeners** (`ranf/utils/subjects.py`): `compute_spec_ild_itd_for_sonicom_datasets.py --extra_sofa`
+>   appends listeners such as KEMAR after P0001–P0200 (KEMAR becomes subject index 200). They are always test
+>   subjects. Retrieval only picks SONICOM training/validation listeners for them, the model gets a LoRA slot for
+>   them (`n_listeners` 201), and the summary reports them separately from the 20 SONICOM test subjects.
+> - **`--save_results` in stage 5** now also saves the reconstructed HRIRs (`pred_hrirs` in `prediction.npz`)
+>   and keeps `pred_kemar.sofa` / `target_kemar.sofa` (the 48 unseen directions), for the comparison figures.
+> - **HPC:** `sbatch --export=ALL,SP_LEVEL=24 hpc/ranf_baseline_1gpu.sbatch` runs RANF and both learning-free
+>   baselines with KEMAR (`KEMAR_SOFA` in `hpc/config.sh`). Outputs go to separate `*_kemar` folders
+>   (`npzs_kemar`, `sp_level_024_no_azimuth_calibration_kemar`, `ranf_splevel024_kemar`, ...), so the
+>   level-13/19 features and results are not touched.
+>
+> KEMAR is `KEMAR_FreeFieldComp_48kHz.sofa` from the comparison repo (SONICOM grid, 48 kHz). It is not
+> minimum-phase, unlike the SONICOM files RANF is trained on. RANF only models log-magnitude spectra and ITD, so
+> this does not change its inputs, but its reconstructed HRIRs are minimum-phase plus ITD.
+
 ## Table of contents
 
 1. [Idea and goals](#1-idea-and-goals)

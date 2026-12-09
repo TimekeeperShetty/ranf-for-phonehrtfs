@@ -21,6 +21,7 @@ def main():
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--skip_78", action="store_true")
     parser.add_argument("--calibrate_itdoffset", action="store_true")
+    parser.add_argument("--npz_dir", type=str, default="npzs", help="Folder under sonicom_path with the features")
     args = parser.parse_args()
 
     conf_path = Path(args.conf_path)
@@ -29,7 +30,7 @@ def main():
 
     config.dataset.retrieval = str(Path(args.dump_path).joinpath("lsd_itdd_mats.npz"))
 
-    npz_path = Path(args.sonicom_path).joinpath("npzs")
+    npz_path = Path(args.sonicom_path).joinpath(args.npz_dir)
     if args.calibrate_itdoffset:
         config.dataset.features = str(npz_path.joinpath("features_and_locs_with_azimuth_calibration.npz"))
     else:
@@ -37,10 +38,15 @@ def main():
 
     npz = np.load(config.dataset.features)
     nsubjects = npz["itds"].shape[0]
-    assert nsubjects == 200, "The number of subjects in the SONICOM dataset should be 200."
+    # Extra listeners (e.g. KEMAR) are appended after the 200 SONICOM subjects and are always test subjects
+    n_extra = len(npz["extra_sofa"]) if "extra_sofa" in npz.files else 0
+    assert nsubjects - n_extra == 200, "The number of subjects in the SONICOM dataset should be 200."
+    if n_extra > 0 and "model" in config:
+        # Every listener needs its own one-hot index for the LoRA vectors (neural fields only)
+        config.model.config.n_listeners = max(config.model.config.n_listeners, nsubjects)
 
     config.seed = 0
-    train_size = nsubjects - (args.valid_size + args.test_size)
+    train_size = nsubjects - n_extra - (args.valid_size + args.test_size)
     train_subjetcs = list(range(train_size))
     if args.skip_78:
         train_subjetcs.remove(78)
@@ -52,7 +58,7 @@ def main():
 
     test_subjetcs = list(range(train_valid_size, nsubjects))
     config.dataset.test_subjects = test_subjetcs
-    assert len(test_subjetcs) == args.test_size
+    assert len(test_subjetcs) == args.test_size + n_extra
 
     exp_path = Path(args.exp_path)
     exp_path.mkdir(parents=True, exist_ok=True)

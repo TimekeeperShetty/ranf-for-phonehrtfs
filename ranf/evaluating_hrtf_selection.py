@@ -14,6 +14,7 @@ from spatialaudiometrics import lap_challenge as lap
 from spatialaudiometrics import load_data as ld
 
 from ranf.utils.config import get_direction_sets
+from ranf.utils.subjects import load_extra_sofa, subject_label, subject_sofa_path
 from ranf.utils.util import seed_everything
 
 
@@ -40,8 +41,8 @@ def main():
     log_name = eval_path.joinpath("eval.log")
     logging.basicConfig(filename=log_name, level=logging.INFO)
 
-    sonicom_path = Path(config.dataset.features).parent.parent.joinpath("subjects")
-    hrtf_type = "FreeFieldCompMinPhase_48kHz"
+    # SOFA paths of listeners appended after SONICOM (e.g. KEMAR), see ranf/utils/subjects.py
+    extra_sofa = load_extra_sofa(config.dataset.features)
 
     npz = np.load(config.dataset.retrieval)
     lsd_mat = npz["lsd_mat"]
@@ -58,21 +59,22 @@ def main():
         else:
             raise ValueError(f"Invalid retrieval option: {config.dataset.retrieval_priority}")
 
-        prediction = sonicom_path.joinpath(f"P{pred_sidx+1:04}_{hrtf_type}.sofa")
+        prediction = subject_sofa_path(config.dataset.features, pred_sidx, extra_sofa)
         pred_hrir, _ = load_hrtf(prediction)
 
-        fname = sonicom_path.joinpath(f"P{sidx+1:04}_{hrtf_type}.sofa")
+        label = subject_label(sidx, extra_sofa)
+        fname = subject_sofa_path(config.dataset.features, sidx, extra_sofa)
         hrir, locs_deg = load_hrtf(fname)
 
         sofa_file = sf.read_sofa(fname)
         sofa_file.SourcePosition = locs_deg[unseen_didxs, :]
         sofa_file.MeasurementSourceAudioChannel = sofa_file.MeasurementSourceAudioChannel[unseen_didxs]
 
-        target_path = eval_path.joinpath(f"target_p{sidx+1:04}.sofa")
+        target_path = eval_path.joinpath(f"target_{label.lower()}.sofa")
         sofa_file.Data_IR = hrir[unseen_didxs, :]
         sf.write_sofa(target_path, sofa_file)
 
-        pred_path = eval_path.joinpath(f"pred_p{sidx+1:04}.sofa")
+        pred_path = eval_path.joinpath(f"pred_{label.lower()}.sofa")
         sofa_file.Data_IR = pred_hrir[unseen_didxs, :]
         sf.write_sofa(pred_path, sofa_file)
 
@@ -81,7 +83,7 @@ def main():
             str(pred_path),
         )[0]
 
-        logging.info(f"P{sidx+1:04} evaluation")
+        logging.info(f"{label} evaluation")
         logging.info(f"ITD difference (µs): {metrics[0]}")
         logging.info(f"ILD difference (dB): {metrics[1]}")
         logging.info(f"LSD (dB): {metrics[2]}")

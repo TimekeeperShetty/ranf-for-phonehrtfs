@@ -6,6 +6,7 @@
 # Submit from a login node (run make_sonicom_links.sh there first):
 #   sbatch /home/axs10538/ranf_hpc/ranf_baseline_1gpu.sbatch
 #   sbatch --export=ALL,SP_LEVEL=5 /home/axs10538/ranf_hpc/ranf_baseline_1gpu.sbatch   # other sparsity
+#   sbatch --export=ALL,SP_LEVEL=24 /home/axs10538/ranf_hpc/ranf_baseline_1gpu.sbatch  # horizontal circle + KEMAR
 #SBATCH --job-name=ranf_baseline_1gpu
 #SBATCH --account=torch_pr_1003_general
 #SBATCH --nodes=1
@@ -18,7 +19,7 @@
 #SBATCH --error=/scratch/axs10538/logs/ranf_baseline_1gpu-%j.err
 
 set -euo pipefail
-SP_LEVEL=${SP_LEVEL:-19}   # 3 | 5 | 13 | 19 | 100; 13 = our frontal arc
+SP_LEVEL=${SP_LEVEL:-19}   # 3 | 5 | 13 | 19 | 24 | 100; 13 = our frontal arc, 24 = horizontal circle + KEMAR
 HPC_DIR=/home/axs10538/ranf_hpc
 source "$HPC_DIR/config.sh"
 

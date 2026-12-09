@@ -7,6 +7,11 @@
 #             nearest_neighbor | hrtf_selection (learning-free baselines: stages 1-3)
 #   SP_LEVEL  number of measured directions: 3 | 5 | 19 | 100 (full sphere)
 #             or 13 (frontal arc at 0° elevation, -90..+90° every 15°)
+#             or 24 (full horizontal circle at 0° elevation, 0..345° every 15°)
+#
+#   WITH_KEMAR=1 (default for SP_LEVEL=24, else 0) adds KEMAR ($KEMAR_SOFA) as an extra test listener
+#   next to the 20 SONICOM test subjects. Features, distances and outputs then go to separate *_kemar
+#   folders, and stage 5 / the baselines keep their predictions (--save_results).
 #
 #   Stage 1  copy SOFA files + extract spectra/ILD/ITD     (once for all methods; skipped if done)
 #   Stage 2  split subjects, retrieval distances, config   (once per method/sparsity)
@@ -24,9 +29,10 @@ STAGE=${3:-1}
 STOP_STAGE=${4:-5}
 
 case $SP_LEVEL in
-    3|5|13|19|100) ;;
-    *) echo "SP_LEVEL must be 3, 5, 13, 19 or 100 (got $SP_LEVEL)" >&2; exit 1 ;;
+    3|5|13|19|24|100) ;;
+    *) echo "SP_LEVEL must be 3, 5, 13, 19, 24 or 100 (got $SP_LEVEL)" >&2; exit 1 ;;
 esac
+if [ "$SP_LEVEL" = 24 ]; then WITH_KEMAR=${WITH_KEMAR:-1}; else WITH_KEMAR=${WITH_KEMAR:-0}; fi
 case $METHOD in
     ranf|nfcbc|nflora) learning_free=0 ;;
     nearest_neighbor|hrtf_selection) learning_free=1 ;;
@@ -36,13 +42,23 @@ esac
 sp=$(printf "%03d" "$SP_LEVEL")
 config_path="config_template/$METHOD"
 sonicom_path="$PREP/sonicom"
-features="$sonicom_path/npzs/features_and_locs_wo_azimuth_calibration.npz"
-dump_dir="$PREP/sp_level_${sp}_no_azimuth_calibration"
-exp_path="$EXP_BASE/${METHOD}_splevel${sp}"
+if [ "$WITH_KEMAR" = 1 ]; then
+    suffix=_kemar
+    extra_args=(--extra_sofa "$KEMAR_SOFA")
+    save_args=(--save_results)
+else
+    suffix=
+    extra_args=()
+    save_args=()
+fi
+npz_dir="npzs$suffix"
+features="$sonicom_path/$npz_dir/features_and_locs_wo_azimuth_calibration.npz"
+dump_dir="$PREP/sp_level_${sp}_no_azimuth_calibration$suffix"
+exp_path="$EXP_BASE/${METHOD}_splevel${sp}$suffix"
 
 cd "$REPO"   # `python -m ranf.*` and config_template/ are resolved from the repo root
 activate_env
-echo "[$(date)] $METHOD sp_level=$SP_LEVEL stages $STAGE-$STOP_STAGE on $(hostname) -> $exp_path"
+echo "[$(date)] $METHOD sp_level=$SP_LEVEL with_kemar=$WITH_KEMAR stages $STAGE-$STOP_STAGE on $(hostname) -> $exp_path"
 
 run() { [ "$STAGE" -le "$1" ] && [ "$STOP_STAGE" -ge "$1" ]; }
 
@@ -51,8 +67,13 @@ if run 1; then
     if [ -s "$features" ]; then
         echo "   $features already exists, skipping"
     else
+        if [ "$WITH_KEMAR" = 1 ] && [ ! -s "$KEMAR_SOFA" ]; then
+            echo "WITH_KEMAR=1 but $KEMAR_SOFA does not exist (see config.sh)" >&2
+            exit 1
+        fi
         bash preprocess_sonicom.sh "$LINKS/" "$sonicom_path"
-        python -m ranf.compute_spec_ild_itd_for_sonicom_datasets "$sonicom_path/subjects" "$sonicom_path/npzs"
+        python -m ranf.compute_spec_ild_itd_for_sonicom_datasets \
+            "$sonicom_path/subjects" "$sonicom_path/$npz_dir" ${extra_args[@]+"${extra_args[@]}"}
     fi
 fi
 
@@ -65,10 +86,11 @@ if run 2; then
         echo "   $dump_dir/lsd_itdd_mats.npz already exists, reusing"
     else
         python -m ranf.compute_distance_matrices_for_spec_itd \
-            "$sonicom_path/npzs" "$dump_dir" "$SP_LEVEL" "$TEST_SIZE" --skip_78
+            "$sonicom_path/$npz_dir" "$dump_dir" "$SP_LEVEL" "$TEST_SIZE" --skip_78
     fi
     python -m ranf.prepare_single_fold \
-        "$dump_dir" "$config_path" "$exp_path" "$sonicom_path" "$SP_LEVEL" "$VALID_SIZE" "$TEST_SIZE" --skip_78
+        "$dump_dir" "$config_path" "$exp_path" "$sonicom_path" "$SP_LEVEL" "$VALID_SIZE" "$TEST_SIZE" --skip_78 \
+        --npz_dir "$npz_dir"
     # MERL's config loads data with 1 worker, which leaves the GPU mostly idle (and NYU cancels
     # low-utilisation GPU jobs). More workers only speeds up loading: each sample's randomness is
     # seeded by its index, so results are unchanged.
@@ -88,7 +110,7 @@ fi
 if [ "$learning_free" = 1 ]; then
     if run 3; then
         echo "== Stage 3: $METHOD predict + evaluate"
-        python -m "ranf.evaluating_$METHOD" "$exp_path"
+        python -m "ranf.evaluating_$METHOD" "$exp_path" ${save_args[@]+"${save_args[@]}"}
         python -m ranf.summarize_evaluation_result "$exp_path"
     fi
     exit 0
@@ -111,7 +133,7 @@ fi
 
 if run 5; then
     echo "== Stage 5: evaluation (per-subject: $exp_path/log/eval/eval.log)"
-    python -m ranf.3_evaluating_neural_field "$exp_path"
+    python -m ranf.3_evaluating_neural_field "$exp_path" ${save_args[@]+"${save_args[@]}"}
     python -m ranf.summarize_evaluation_result "$exp_path"
 fi
 

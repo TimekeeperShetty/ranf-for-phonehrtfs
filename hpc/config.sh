@@ -17,6 +17,10 @@ PREP=$WORK/preprocessed_$N_SUBJECTS             # RANF's `preprocessed_dataset_p
 EXP_BASE=$WORK/exp_$N_SUBJECTS                  # checkpoints and logs, one folder per method/sparsity
 LOGS=/scratch/$NETID/logs                       # SLURM .out/.err files (also hard-coded in the .sbatch header)
 
+# KEMAR, added as an extra test listener (subject index 200) for the horizontal-circle level 24.
+# Same file as the VBAP comparison uses (SONICOM grid, 793 directions, 48 kHz); copy it here before stage 1.
+KEMAR_SOFA=$WORK/kemar/KEMAR_FreeFieldComp_48kHz.sofa
+
 # Singularity: exactly the instrument-classifier setup (its overlay provides /ext3/env.sh);
 # only the conda env is new. The CUDA 12.1 image matches torch 2.2.2.
 SIF=/share/apps/images/cuda12.1.1-cudnn8.9.0-devel-ubuntu22.04.2.sif

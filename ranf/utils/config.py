@@ -429,30 +429,133 @@ FRONTAL_ARC_DIDXS = [
 TGTDIDXS013 = [401, 335, 269, 203, 137, 71, 4, 744, 678, 612, 546, 480, 414]
 
 
+# 3D Audio final project: the full horizontal circle, for comparison with a VBAP interpolation on KEMAR.
+# All 72 SONICOM directions at 0 deg elevation, azimuth 0 deg (front) to 355 deg in 5 deg steps,
+# counter-clockwise (90 deg = left ear, 270 deg = right ear), i.e. the order SONICOM stores azimuth in.
+HORIZONTAL_CIRCLE_AZIMUTHS = list(range(0, 360, 5))
+HORIZONTAL_CIRCLE_DIDXS = [
+    4,  # 0 (front)
+    788,
+    766,
+    744,  # 15
+    722,
+    700,
+    678,  # 30
+    656,
+    634,
+    612,  # 45
+    590,
+    568,
+    546,  # 60
+    524,
+    502,
+    480,  # 75
+    458,
+    436,
+    414,  # 90 (left ear)
+    392,
+    370,
+    348,  # 105
+    326,
+    304,
+    282,  # 120
+    260,
+    238,
+    216,  # 135
+    194,
+    172,
+    150,  # 150
+    128,
+    106,
+    84,  # 165
+    62,
+    40,
+    18,  # 180 (back)
+    775,
+    753,
+    731,  # 195
+    709,
+    687,
+    665,  # 210
+    643,
+    621,
+    599,  # 225
+    577,
+    555,
+    533,  # 240
+    511,
+    489,
+    467,  # 255
+    445,
+    423,
+    401,  # 270 (right ear)
+    379,
+    357,
+    335,  # 285
+    313,
+    291,
+    269,  # 300
+    247,
+    225,
+    203,  # 315
+    181,
+    159,
+    137,  # 330
+    115,
+    93,
+    71,  # 345
+    49,
+    27,
+]
+
+# Sparsity level 24: the 24 measured directions on the horizontal circle, every 15 deg from 0 to 345 deg.
+# The remaining 48 circle directions are predicted and scored.
+TGTDIDXS024 = HORIZONTAL_CIRCLE_DIDXS[::3]
+
+
 def get_direction_sets(upsample):
     """Directions used for a sparsity level.
 
     Args:
-        upsample (int): Sparsity level, i.e. the number of measured directions (3, 5, 13, 19 or 100)
+        upsample (int): Sparsity level, i.e. the number of measured directions (3, 5, 13, 19, 24 or 100)
 
     Returns:
         seen_didxs (list): Measured directions of a target subject (used for retrieval and adaptation)
         unseen_didxs (list): Directions to predict and score (domain minus seen, in domain order)
         domain_didxs (list): All directions the model is trained and evaluated on.
-            The full SONICOM sphere (793 directions) for 3, 5, 19 and 100; the frontal arc for 13.
+            The full SONICOM sphere (793 directions) for 3, 5, 19 and 100; the frontal arc for 13;
+            the full horizontal circle for 24.
     """
     full_sphere = {3: TGTDIDXS003, 5: TGTDIDXS005, 19: TGTDIDXS019, 100: TGTDIDXS100}
 
     if upsample == 13:
         seen_didxs, domain_didxs = TGTDIDXS013, FRONTAL_ARC_DIDXS
+    elif upsample == 24:
+        seen_didxs, domain_didxs = TGTDIDXS024, HORIZONTAL_CIRCLE_DIDXS
     elif upsample in full_sphere:
         seen_didxs, domain_didxs = full_sphere[upsample], list(range(793))
     else:
-        raise ValueError(f"upsample should be in (3, 5, 13, 19, 100) but is {upsample}.")
+        raise ValueError(f"upsample should be in (3, 5, 13, 19, 24, 100) but is {upsample}.")
 
     seen_set = set(seen_didxs)
     unseen_didxs = [didx for didx in domain_didxs if didx not in seen_set]
     return list(seen_didxs), unseen_didxs, list(domain_didxs)
+
+
+def _check_horizontal_directions(locs_deg, didxs, azimuths, name):
+    """Check that `didxs` point at 0 deg elevation and the given azimuths for every subject.
+
+    Args:
+        locs_deg (np.array): Source positions (azimuth, elevation, distance) in degrees, [nsubjects, 793, 3]
+        didxs (list): Direction indices to check
+        azimuths (list): Expected azimuths in degrees, in the same order as `didxs`
+        name (str): Name of the direction set, for the error message
+    """
+    locs = locs_deg[:, didxs, :]
+    # Compare azimuths on the circle so that e.g. -90 and 270 count as the same direction
+    azimuth_error = (locs[..., 0] - np.array(azimuths)[None, :] + 180.0) % 360.0 - 180.0
+    assert np.allclose(locs[..., 1], 0.0, atol=0.5), f"{name} directions should be at 0 deg elevation"
+    assert np.allclose(azimuth_error, 0.0, atol=0.5), f"{name} directions do not match the SONICOM grid"
 
 
 def check_frontal_arc(locs_deg):
@@ -461,9 +564,26 @@ def check_frontal_arc(locs_deg):
     Args:
         locs_deg (np.array): Source positions (azimuth, elevation, distance) in degrees, [nsubjects, 793, 3]
     """
-    arc = locs_deg[:, FRONTAL_ARC_DIDXS, :]
-    azimuth = (arc[..., 0] + 180.0) % 360.0 - 180.0
-    assert np.allclose(arc[..., 1], 0.0, atol=0.5), "Frontal-arc directions should be at 0 deg elevation"
-    assert np.allclose(azimuth, np.array(FRONTAL_ARC_AZIMUTHS)[None, :], atol=0.5), (
-        "Frontal-arc directions do not match the SONICOM grid"
-    )
+    _check_horizontal_directions(locs_deg, FRONTAL_ARC_DIDXS, FRONTAL_ARC_AZIMUTHS, "Frontal-arc")
+
+
+def check_horizontal_circle(locs_deg):
+    """Check that HORIZONTAL_CIRCLE_DIDXS points at the expected directions for every subject.
+
+    Args:
+        locs_deg (np.array): Source positions (azimuth, elevation, distance) in degrees, [nsubjects, 793, 3]
+    """
+    _check_horizontal_directions(locs_deg, HORIZONTAL_CIRCLE_DIDXS, HORIZONTAL_CIRCLE_AZIMUTHS, "Horizontal-circle")
+
+
+def check_domain(locs_deg, upsample):
+    """Run the grid check that belongs to a sparsity level (only the horizontal levels need one).
+
+    Args:
+        locs_deg (np.array): Source positions (azimuth, elevation, distance) in degrees, [nsubjects, 793, 3]
+        upsample (int): Sparsity level
+    """
+    if upsample == 13:
+        check_frontal_arc(locs_deg)
+    elif upsample == 24:
+        check_horizontal_circle(locs_deg)

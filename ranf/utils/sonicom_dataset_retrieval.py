@@ -3,13 +3,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
 from copy import deepcopy
-from pathlib import Path
 
 import numpy as np
 import sofar as sf
 import torch
 
 from ranf.utils.config import get_direction_sets
+from ranf.utils.subjects import load_extra_sofa, subject_sofa_path
 
 
 class SONICOMMulti(torch.utils.data.Dataset):
@@ -17,7 +17,8 @@ class SONICOMMulti(torch.utils.data.Dataset):
         self.nretrieval = config.nretrieval
         self.mode = mode
 
-        # The domain is the full sphere (793 directions) for 3/5/19/100 and the frontal arc for 13
+        # The domain is the full sphere (793 directions) for 3/5/19/100, the frontal arc for 13
+        # and the full horizontal circle for 24
         self.seen_didxs, self.unseen_didxs, self.domain_didxs = get_direction_sets(config.upsample)
 
         npz = np.load(config.features)
@@ -105,10 +106,10 @@ class SONICOMMultiInference(torch.utils.data.Dataset):
             self.sampling = False
 
         self.fs = 48000
-        self.hrtf_type = "FreeFieldCompMinPhase_48kHz"
         self.upsample = config.upsample
         self.nretrieval = config.nretrieval
-        self.sonicom_path = Path(config.features).parent.parent.joinpath("subjects")
+        # SOFA paths of listeners appended after SONICOM (e.g. KEMAR), see ranf/utils/subjects.py
+        self.extra_sofa = load_extra_sofa(config.features)
 
         npz = np.load(config.features)
         self.specs = npz["specs"]
@@ -142,18 +143,8 @@ class SONICOMMultiInference(torch.utils.data.Dataset):
 
         self.fnames, self.sidxs = [], []
         for sidx in config.test_subjects:
-            if sidx < 200:
-                pidx = sidx + 1
-                fname = self.sonicom_path.joinpath(f"P{pidx:04}_{self.hrtf_type}.sofa")
-                self.fnames.append(fname)
-                self.sidxs.append(sidx)
-            else:
-                fname = (
-                    Path(config.features).parent.parent.joinpath("lap-task2-upsampled").joinpath(f"{self.upsample:003}")
-                )
-                fname = fname.joinpath(f"LAPtask2_{config.upsample}_{sidx+1-200}.sofa")
-                self.fnames.append(fname)
-                self.sidxs.append(sidx)
+            self.fnames.append(subject_sofa_path(config.features, sidx, self.extra_sofa, self.upsample))
+            self.sidxs.append(sidx)
 
     def __len__(self):
         return len(self.fnames)

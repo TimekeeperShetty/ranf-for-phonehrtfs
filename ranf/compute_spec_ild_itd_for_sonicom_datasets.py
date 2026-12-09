@@ -16,18 +16,27 @@ def main():
     parser.add_argument("input_path", type=str)
     parser.add_argument("output_path", type=str)
     parser.add_argument("--calibrate_itdoffset", action="store_true")
+    parser.add_argument(
+        "--extra_sofa",
+        type=str,
+        nargs="+",
+        default=[],
+        help="Extra listeners (e.g. KEMAR) appended after the SONICOM subjects, as subject indices 200, 201, ...",
+    )
     args = parser.parse_args()
 
-    sofa_paths = Path(args.input_path).glob("*.sofa")
+    sofa_paths = sorted(Path(args.input_path).glob("*.sofa"))
+    extra_paths = [Path(x).resolve() for x in args.extra_sofa]
     output_path = Path(args.output_path)
     output_path.mkdir(parents=True, exist_ok=True)
 
     specs, ilds, itds, locs = [], [], [], []
-    for idx, path in enumerate(tqdm(sorted(sofa_paths))):
+    for idx, path in enumerate(tqdm(sofa_paths + extra_paths)):
         spec, ild, itd, loc = extract_features(path)
 
-        assert int(path.stem.split("_")[0][1:]) - 1 == idx, (idx, path)
-        assert len(itd) == 793, "HRTF should follow the SONICOM spatial grid"
+        if idx < len(sofa_paths):
+            assert int(path.stem.split("_")[0][1:]) - 1 == idx, (idx, path)
+        assert len(itd) == 793, f"HRTF should follow the SONICOM spatial grid: {path}"
 
         if args.calibrate_itdoffset:
             # 4 and 414 correspond to the front and left, respectively.
@@ -51,6 +60,8 @@ def main():
         ilds=np.array(ilds),
         itds=np.array(itds),
         locs=np.array(locs),
+        # Paths of the listeners appended after the SONICOM subjects (empty for plain SONICOM)
+        extra_sofa=np.array([str(x) for x in extra_paths], dtype=str),
     )
 
 

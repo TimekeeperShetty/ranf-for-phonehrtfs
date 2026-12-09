@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from tqdm import tqdm
 
-from ranf.utils.config import LSDFREQIDX, check_frontal_arc, get_direction_sets
+from ranf.utils.config import LSDFREQIDX, check_domain, get_direction_sets
 
 
 def main():
@@ -32,13 +32,15 @@ def main():
         npz_path = Path(args.input_path).joinpath("features_and_locs_wo_azimuth_calibration.npz")
 
     npz = np.load(npz_path)
-    if args.upsample == 13 and not args.calibrate_itdoffset:
-        check_frontal_arc(npz["locs"])
+    if not args.calibrate_itdoffset:
+        check_domain(npz["locs"], args.upsample)
 
     specs = npz["specs"][:, seen_didxs, :, :]
     itds = npz["itds"][:, seen_didxs]
     nsubjects = itds.shape[0]
-    nsubjects_train_valid = nsubjects - args.test_size
+    # Extra listeners (e.g. KEMAR) are appended after SONICOM and are always test subjects
+    n_extra = len(npz["extra_sofa"]) if "extra_sofa" in npz.files else 0
+    nsubjects_train_valid = nsubjects - n_extra - args.test_size
     assert (
         nsubjects_train_valid > 79
     ), "The number of training subjects is assumed to be large enough to exclude the 78th subject"
