@@ -1,0 +1,85 @@
+INFO:root:Start evaluation...
+INFO:root:P0181 evaluation
+INFO:root:ITD difference (µs): 11.718750000000002
+INFO:root:ILD difference (dB): 0.5822796593893932
+INFO:root:LSD (dB): 2.5671682684004233
+INFO:root:P0182 evaluation
+INFO:root:ITD difference (µs): 8.246527777777775
+INFO:root:ILD difference (dB): 0.589144527324892
+INFO:root:LSD (dB): 2.5535689798840293
+INFO:root:P0183 evaluation
+INFO:root:ITD difference (µs): 12.152777777777777
+INFO:root:ILD difference (dB): 0.5715264159991615
+INFO:root:LSD (dB): 3.098461309668157
+INFO:root:P0184 evaluation
+INFO:root:ITD difference (µs): 7.812499999999998
+INFO:root:ILD difference (dB): 1.0654245418802455
+INFO:root:LSD (dB): 3.794443026456675
+INFO:root:P0185 evaluation
+INFO:root:ITD difference (µs): 27.343750000000007
+INFO:root:ILD difference (dB): 0.7575746972623648
+INFO:root:LSD (dB): 2.769877245560499
+INFO:root:P0186 evaluation
+INFO:root:ITD difference (µs): 12.586805555555555
+INFO:root:ILD difference (dB): 0.7319008373074279
+INFO:root:LSD (dB): 3.324974665071126
+INFO:root:P0187 evaluation
+INFO:root:ITD difference (µs): 10.850694444444452
+INFO:root:ILD difference (dB): 0.6450998320335598
+INFO:root:LSD (dB): 2.8883969366137356
+INFO:root:P0188 evaluation
+INFO:root:ITD difference (µs): 9.548611111111112
+INFO:root:ILD difference (dB): 0.568927665765129
+INFO:root:LSD (dB): 2.655455756410873
+INFO:root:P0189 evaluation
+INFO:root:ITD difference (µs): 11.718750000000002
+INFO:root:ILD difference (dB): 0.539869844515893
+INFO:root:LSD (dB): 2.308575502120125
+INFO:root:P0190 evaluation
+INFO:root:ITD difference (µs): 17.36111111111111
+INFO:root:ILD difference (dB): 1.1240035622446973
+INFO:root:LSD (dB): 3.589917700925892
+INFO:root:P0191 evaluation
+INFO:root:ITD difference (µs): 11.284722222222221
+INFO:root:ILD difference (dB): 0.5067267950643783
+INFO:root:LSD (dB): 2.694909115237158
+INFO:root:P0192 evaluation
+INFO:root:ITD difference (µs): 5.642361111111111
+INFO:root:ILD difference (dB): 0.612521607458112
+INFO:root:LSD (dB): 2.745511402986049
+INFO:root:P0193 evaluation
+INFO:root:ITD difference (µs): 9.982638888888891
+INFO:root:ILD difference (dB): 0.654162352307009
+INFO:root:LSD (dB): 2.5707032586798335
+INFO:root:P0194 evaluation
+INFO:root:ITD difference (µs): 12.586805555555552
+INFO:root:ILD difference (dB): 0.7541330696620916
+INFO:root:LSD (dB): 2.9962489464315047
+INFO:root:P0195 evaluation
+INFO:root:ITD difference (µs): 9.548611111111107
+INFO:root:ILD difference (dB): 0.6190648904535557
+INFO:root:LSD (dB): 2.93049433666909
+INFO:root:P0196 evaluation
+INFO:root:ITD difference (µs): 9.548611111111109
+INFO:root:ILD difference (dB): 0.6505247496025833
+INFO:root:LSD (dB): 2.9796103272548216
+INFO:root:P0197 evaluation
+INFO:root:ITD difference (µs): 21.70138888888889
+INFO:root:ILD difference (dB): 1.3738754712716297
+INFO:root:LSD (dB): 3.627574757899522
+INFO:root:P0198 evaluation
+INFO:root:ITD difference (µs): 7.812499999999995
+INFO:root:ILD difference (dB): 0.7631025851793721
+INFO:root:LSD (dB): 2.748705850581739
+INFO:root:P0199 evaluation
+INFO:root:ITD difference (µs): 6.510416666666665
+INFO:root:ILD difference (dB): 0.558616055860652
+INFO:root:LSD (dB): 2.8364863926815502
+INFO:root:P0200 evaluation
+INFO:root:ITD difference (µs): 15.625
+INFO:root:ILD difference (dB): 0.5995074551126814
+INFO:root:LSD (dB): 3.5167000429900335
+INFO:root:KEMAR evaluation
+INFO:root:ITD difference (µs): 10.850694444444446
+INFO:root:ILD difference (dB): 1.0469482371305814
+INFO:root:LSD (dB): 4.719700385714657
